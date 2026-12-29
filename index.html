@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A gift for you</title>
+<meta name="claude:search" content="A digital gift page: tap a wrapped present and it bursts into flowers, revealing a scrapbook collage with a teddy bear, leopard stars, a photo and a sealed love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#4c306b;--deep:#4c306b;--paper:#fbeed9;--ink:#181416;--red:#b3143c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:radial-gradient(circle at 50% 35%,var(--wine),var(--deep) 80%) var(--deep);color:var(--paper);font-family:Caveat,cursive;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+#gift{background:none;border:0;cursor:pointer;width:190px;animation:bob 2.4s ease-in-out infinite}
+#gift:focus-visible{outline:3px dashed var(--paper);border-radius:12px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+#for{font-size:2.6rem}
+#intro small{font-size:1.3rem;opacity:.7}
+main{display:none;max-width:460px;margin:auto;padding:30px 18px 60px;position:relative}
+.open main{display:block}.open #intro{display:none}
+.sticker{display:table;background:var(--paper);color:var(--red);padding:4px 20px;border-radius:14px;font-size:3.6rem;line-height:1;transform:rotate(-5deg);margin:0 0 0 auto;box-shadow:0 6px 0 #0004}
+.star{position:relative;height:340px;display:grid;place-items:center}
+.star::before,.star::after{content:"";position:absolute;width:340px;height:340px;clip-path:polygon(50% 0,63% 34%,100% 37%,71% 60%,81% 98%,50% 76%,19% 98%,29% 60%,0 37%,37% 34%)}
+.star::before{background:var(--paper);transform:scale(1.08)}
+.star::after{background:radial-gradient(ellipse 9px 6px,#2a1206 60%,#6b3a14 75%,transparent 80%) 0 0/34px 30px,radial-gradient(ellipse 6px 9px,#2a1206 65%,transparent 70%) 17px 15px/34px 30px,#d9a45b}
+.bear{font-size:11rem;z-index:1;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 4px #fff)}
+.polaroid{background:#fff;color:var(--ink);padding:12px 12px 8px;width:240px;margin:20px 0 0 auto;transform:rotate(4deg);text-align:center;font-size:1.7rem;box-shadow:0 10px 24px #0007;position:relative;z-index:1}
+.photo{aspect-ratio:4/5;background:#e9b9c4 center/cover;display:grid;place-items:center}
+video.photo{display:block;width:100%;object-fit:cover}
+.strip{display:block;width:190px;margin:30px auto 10px 12px;border:8px solid #fff;transform:rotate(-4deg);box-shadow:0 10px 24px #0007}
+.snap{display:block;width:88%;margin:34px auto 0;border:9px solid #fff;transform:rotate(-3deg);box-shadow:0 10px 24px #0007}
+.snap:nth-of-type(even){transform:rotate(3deg)}
+.row{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.xoxo{font-size:6.5rem;font-weight:700;color:#fff;transform:rotate(-8deg);text-shadow:4px 4px 0 var(--red)}
+.disco{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 4%,transparent 45%,#0009),repeating-linear-gradient(0deg,#0005 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,#eee 0 7px,#999 7px 12px,#444 12px 13px)}
+.letter{background:var(--ink);color:var(--paper);padding:56px 26px 30px;margin-top:40px;position:relative;transform:rotate(-2deg);box-shadow:0 14px 30px #0008}
+.seal{position:absolute;top:-34px;left:24px;width:74px;height:74px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle,#a51233 40%,#6e0820 43%,#c01c42 55%,#850b27);display:grid;place-items:center;font-size:2.2rem}
+.letter h2{font-size:1.9rem;font-weight:500;margin-bottom:18px}
+.letter p{font:500 1.2rem/1.6 "Cormorant Garamond",serif;white-space:pre-line}
+#again{display:block;margin:36px auto 0;font:inherit;font-size:1.5rem;background:var(--paper);color:var(--red);border:0;border-radius:30px;padding:6px 24px;cursor:pointer}
+.tape{display:block;margin:40px 8px 0;padding:16px 26px;text-align:center;font-size:1.8rem;color:#240046;text-decoration:none;overflow-wrap:anywhere;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,#d8c2fce6 0 12px,#c7a6f7e6 12px 24px);clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,3% 100%,0 80%,3% 60%,0 40%,3% 20%)}
+.tape:focus-visible{outline:3px dashed #240046;outline-offset:-8px}
+.cassette{display:block;margin:44px auto 0;max-width:330px;padding:16px 18px 24px;background:#3c096c;border:4px solid #c9a7f5;border-radius:16px;text-decoration:none;color:#240046;transform:rotate(2deg);box-shadow:0 10px 24px #0007}
+.label{display:block;background:var(--paper);border-radius:8px;padding:6px;text-align:center;font-size:1.7rem;overflow-wrap:anywhere}
+.window{display:flex;justify-content:space-between;margin:16px auto 0;width:75%;padding:8px 14px;background:#c9a7f5;border-radius:40px}
+.window i{width:46px;height:46px;border-radius:50%;border:9px dashed #fff;background:#240046;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cassette:focus-visible{outline:3px dashed var(--paper)}
+@media(prefers-reduced-motion:reduce){.window i{animation:none}}
+@media(prefers-reduced-motion:reduce){#gift{animation:none}}
+.polaroid figcaption{min-height:1.6em}
+.polaroid.left{width:210px;margin:34px auto 10px 12px;transform:rotate(-4deg)}
+.polaroid.mid{margin:40px auto 0;transform:rotate(-3deg)}
+video.photo.tall{aspect-ratio:1/3}
+img.photo{display:block;width:100%;object-fit:cover}
+img.photo.tall{aspect-ratio:1/3}
+.cassette{cursor:pointer}
+.cassette:not(.playing) .window i{animation-play-state:paused}
+</style>
+</head>
+<body>
+<section id="intro">
+  <button id="gift" aria-label="Open your gift">
+    <svg viewBox="0 0 200 200">
+      <path fill="#f7e6dc" d="M30 85h140v100H30z"/><path fill="#fff6ee" d="M20 62h160v32H20z"/>
+      <path fill="#b3143c" d="M86 62h28v123H86z"/>
+      <path fill="#d42350" d="M100 62C70 10 25 25 45 52q15 15 55 10Q140 67 155 52C175 25 130 10 100 62Z"/>
+      <circle cx="100" cy="60" r="12" fill="#8f0d2e"/>
+      <g fill="#c9929c"><circle cx="50" cy="115" r="4"/><circle cx="68" cy="150" r="4"/><circle cx="140" cy="125" r="4"/><circle cx="155" cy="165" r="4"/></g>
+    </svg>
+  </button>
+  <div id="for"></div>
+  <small>tap the box</small>
+</section>
+<main>
+  <h1 class="sticker">Favorite<br>person</h1>
+  <div class="star"><div class="bear" role="img" aria-label="teddy bear">🧸</div></div>
+  <figure class="polaroid"><img class="photo" src="booth.webp" alt="Photo booth video of us"><figcaption id="caption"></figcaption></figure>
+  <figure class="polaroid left"><img class="photo tall" src="strip.webp" alt="Our photo strip"><figcaption></figcaption></figure>
+  <div class="row"><div class="xoxo">XOXO</div><div class="disco"></div></div>
+  <figure class="polaroid mid"><img class="photo" src="bookshelf.webp" alt="Video of us"><figcaption></figcaption></figure>
+  <img class="snap" src="p4.jpg" alt="Us with a bouquet">
+  <img class="snap" src="p3.jpg" alt="Our black and white photo strip">
+  <img class="snap" src="p1.jpg" alt="Us in face masks">
+  <img class="snap" src="p2.jpg" alt="Us reflected in a claw machine">
+  <article class="letter"><div class="seal">♥</div><h2 id="names"></h2><p id="msg"></p></article>
+  <a class="cassette" id="music" target="_blank" rel="noopener"><span class="label" id="song"></span><span class="window"><i></i><i></i></span></a>
+  <button id="again">Wrap it up again</button>
+</main>
+<audio id="tune" loop preload="auto" src="music.mp3"></audio>
+<canvas></canvas>
+<script>
+// Change these to make it yours
+const CONFIG = {
+  to: "Daniella",
+  from: "White boy Clark",
+  caption: "my fave face",
+  music: "",
+  songText: "purple by Olivia Rodrigo",
+  message: `hi baby! happy 1st monthsary! syempre, hindi ako magpapatalo HAHAHA.
+
+i just want to thank you for all the good memories and efforts you’ve given me. i’m so lucky to be your boyfriend. thank you for always being there for me and for making me feel seen and appreciated.
+
+I will always treasure these precious memories you’ve given me. you’ve made my year so much better, and i’m grateful that I get to start this year with you. i hope you’ll stay by my side even during the difficult days and continue to be patient with me. please be ready for this and forever because i’ll always be your favorite ragebaiter HAHAHA.
+
+I also hope I can always bring you happiness and make you feel loved. thank you for being the best part of my year, baby. meeting you is one of the most beautiful things that has happened to me, and I hope this is just the beginning of many more memories together.
+
+to my gorgeous girlfriend,
+
+I love you, Daniella. Always and Forever.`
+};
+const $ = s => document.querySelector(s);
+$('#for').textContent = 'For ' + CONFIG.to;
+$('#names').innerText = 'From: ' + CONFIG.from + '\nFor: ' + CONFIG.to;
+$('#msg').textContent = CONFIG.message;
+$('#caption').textContent = CONFIG.caption;
+
+$('#song').textContent = CONFIG.songText;
+if (CONFIG.music) $('#music').href = CONFIG.music;
+const cv = $('canvas'), ctx = cv.getContext('2d');
+const colors = ['#7b2cbf','#c9a7f5','#5a189a','#dcc6ff','#9d4edd','#b794f4'];
+const sprites = colors.map((c, i) => {
+  const s = document.createElement('canvas'); s.width = s.height = 160;
+  const g = s.getContext('2d'); g.translate(80, 80);
+  const n = [6, 9, 14][i % 3];
+  [1, .7, .45].forEach((k, layer) => {
+    for (let p = 0; p < n; p++) {
+      g.save(); g.rotate(p / n * 6.283 + layer * .4);
+      const gr = g.createLinearGradient(0, 0, 76 * k, 0);
+      gr.addColorStop(0, '#3c096c'); gr.addColorStop(.6, c); gr.addColorStop(1, '#efe3ff');
+      g.fillStyle = gr; g.beginPath();
+      g.ellipse(40 * k, 0, 38 * k, 120 * k / n + 6, 0, 0, 6.283); g.fill(); g.restore();
+    }
+  });
+  g.fillStyle = '#ffc83d'; g.beginPath(); g.arc(0, 0, 11, 0, 6.283); g.fill();
+  return s;
+});
+
+let busy = false;
+function bloom() {
+  if (busy) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.body.classList.add('open'); return; }
+  busy = true;
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const flowers = Array.from({length: 320}, (_, i) => ({
+    x: Math.random() * W, y: Math.random() * H, size: 60 + Math.random() * 110,
+    r: Math.random() * 6, delay: i * 3, img: sprites[i % sprites.length]
+  }));
+  const t0 = performance.now();
+  (function frame(now) {
+    const t = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    if (t > 2100) document.body.classList.add('open');
+    for (const f of flowers) {
+      const a = Math.min(Math.max((t - f.delay) / 900, 0), 1), e = 1 - (1 - a) ** 3;
+      if (!a) continue;
+      const out = Math.max(t - 2300 - f.delay / 3, 0) / 1000;
+      const x = W / 2 + (f.x - W / 2) * e + (f.x - W / 2) * out * out;
+      const y = H / 2 + (f.y - H / 2) * e + H * out * out;
+      const s = f.size * e;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(f.r + e * 2 + out);
+      ctx.drawImage(f.img, -s / 2, -s / 2, s, s); ctx.restore();
+    }
+    if (t < 4200) requestAnimationFrame(frame);
+    else { ctx.clearRect(0, 0, W, H); busy = false; }
+  })(t0);
+}
+document.querySelectorAll('video').forEach(v => {
+  const bytes = Uint8Array.from(atob(v.getAttribute('src').split(',')[1]), c => c.charCodeAt(0));
+  v.muted = true;
+  const original = v.getAttribute('src');
+  // If this viewer blocks blob links, go back to the embedded copy
+  v.addEventListener('error', () => { v.src = original; v.play().catch(() => {}); }, {once: true});
+  v.src = URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+});
+$('#gift').onclick = () => { document.querySelectorAll('video').forEach(v => v.play().catch(() => {})); bloom(); };
+$('#again').onclick = () => { document.body.classList.remove('open'); scrollTo(0, 0); };
+const tune = $('#tune'), tape = $('#music');
+tape.setAttribute('role', 'button'); tape.tabIndex = 0; tape.setAttribute('aria-label', 'Play or pause our song');
+tape.removeAttribute('target');
+tune.onplay = () => tape.classList.add('playing');
+tune.onpause = () => tape.classList.remove('playing');
+tape.onclick = () => tune.paused ? tune.play().catch(() => {}) : tune.pause();
+tape.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tape.onclick(); } };
+$('#gift').addEventListener('click', () => tune.play().catch(() => {}));
+$('#again').addEventListener('click', () => { tune.pause(); tune.currentTime = 0; });
+</script>
+</body>
+</html>
